@@ -189,6 +189,7 @@ CREATE TABLE IF NOT EXISTS `avd-databricks-demo.silver_dataset.products`
 --Step 2: Truncate table
 TRUNCATE TABLE `avd-databricks-demo.silver_dataset.products`;
 
+
 --Step 3: Insert New or Updated Records
 INSERT INTO `avd-databricks-demo.silver_dataset.products`
 SELECT 
