@@ -1,107 +1,115 @@
-CREATE EXTERNAL TABLE IF NOT EXISTS `avd-databricks-demo.bronze_dataset.orders`(
-    order_id INT64,
-    customer_id INT64,
-    order_date STRING,
-    total_amount FLOAT64,
-    updated_at STRING
+
+create external table if not exists `local-axis-472619-t2.bronze_dataset.orders`(
+
+order_id int64,
+customer_id int64,
+order_date string,
+total_amount float64,
+updated_at string
+
 )
-OPTIONS (
-  format = 'JSON',
-  uris = ['gs://retailer-datalake-project-27032025/landing/retailer-db/orders/*.json']
+OPTIONS(
+  FORMAT="JSON",
+  URIS = ["gs://retailer-datalake-projas/landing/retailer-db/orders/*.json"]
 );
 
-CREATE EXTERNAL TABLE IF NOT EXISTS `avd-databricks-demo.bronze_dataset.customers`
+create external table if not exists `local-axis-472619-t2.bronze_dataset.customers`
 (
-    customer_id INT64,
-    name STRING,
-    email STRING,
-    updated_at STRING
+  customer_id int64,
+  name string,
+  email string,
+  updated_at string
 )
-OPTIONS (
-    format = 'JSON',
-    uris = ['gs://retailer-datalake-project-27032025/landing/retailer-db/customers/*.json']
+options(
+  format='JSON',
+  uris=['gs://retailer-datalake-projas/landing/retailer-db/customers/*.json']
 );
 
-CREATE EXTERNAL TABLE IF NOT EXISTS `avd-databricks-demo.bronze_dataset.products`
+
+create external table if not exists `local-axis-472619-t2.bronze_dataset.products`
 (
-    product_id INT64,
-    name STRING,
-    category_id INT64,
-    price FLOAT64,
-    updated_at STRING
+  product_id int64,
+  name string,
+  category_id int64,
+  price float64,
+  updated_at string
 )
-OPTIONS (
-    format = 'JSON',
-    uris = ['gs://retailer-datalake-project-27032025/landing/retailer-db/products/*.json']
-);
-
-CREATE EXTERNAL TABLE IF NOT EXISTS `avd-databricks-demo.bronze_dataset.categories`
+options
 (
-    category_id INT64,
-    name STRING,
-    updated_at STRING
-)
-OPTIONS (
-    format = 'JSON',
-    uris = ['gs://retailer-datalake-project-27032025/landing/retailer-db/categories/*.json']
+  format='JSON',
+  uris=['gs://retailer-datalake-projas/landing/retailer-db/products/*.json']
 );
 
-CREATE EXTERNAL TABLE IF NOT EXISTS `avd-databricks-demo.bronze_dataset.order_items`
+create external table if not exists `local-axis-472619-t2.bronze_dataset.categories`
 (
-    order_item_id INT64,
-    order_id INT64,
-    product_id INT64,
-    quantity INT64,
-    price FLOAT64,
-    updated_at STRING
+  category_id int64,
+  name string,
+  updated_at string
 )
-OPTIONS (
-    format = 'JSON',
-    uris = ['gs://retailer-datalake-project-27032025/landing/retailer-db/order_items/*.json']
-);
--------------------------------------------------------------------------------------------------------------
--- Suppliers Table
-CREATE EXTERNAL TABLE IF NOT EXISTS `avd-databricks-demo.bronze_dataset.suppliers` (
-    supplier_id INT64,
-    supplier_name STRING,
-    contact_name STRING,
-    phone STRING,
-    email STRING,
-    address STRING,
-    city STRING,
-    country STRING,
-    created_at STRING
-)
-OPTIONS (
-  format = 'JSON',
-  uris = ['gs://retailer-datalake-project-27032025/landing/supplier-db/suppliers/*.json']
+options
+(
+  format='JSON',
+  uris=['gs://retailer-datalake-projas/landing/retailer-db/categories/*.json']
 );
 
--- Product Suppliers Table (Mapping suppliers to products)
-CREATE EXTERNAL TABLE IF NOT EXISTS `avd-databricks-demo.bronze_dataset.product_suppliers` (
-    supplier_id INT64,
-    product_id INT64,
-    supply_price FLOAT64,
-    last_updated STRING
+create external table if not exists `local-axis-472619-t2.bronze_dataset.order_items`
+(
+  order_item_id int64,
+  order_id int64,
+  product_id int64,
+  quantity int64,
+  price float64,
+  updated_at string
 )
-OPTIONS (
-  format = 'JSON',
-  uris = ['gs://retailer-datalake-project-27032025/landing/supplier-db/product_suppliers/*.json']
+options
+(
+  format= 'JSON',
+  uris=['gs://retailer-datalake-projas/landing/retailer-db/order_items/*.json']
 );
 
--------------------------------------------------------------------------------------------------------------
-
-CREATE OR REPLACE EXTERNAL TABLE `avd-databricks-demo.bronze_dataset.customer_reviews` (
-  id STRING,
-  customer_id INT64,
-  product_id INT64,
-  rating INT64,
-  review_text STRING,
-  review_date STRING
+create external table if not exists `local-axis-472619-t2.bronze_dataset.suppliers`
+(
+  supplier_id int64,
+  supplier_name string,
+  contact_name string,
+  phone string,
+  email string,
+  address string,
+  city string,
+  country string,
+  created_at string
 )
-OPTIONS (
-  format = 'PARQUET',
-  uris = ['gs://retailer-datalake-project-27032025/landing/customer_reviews/customer_reviews_*.parquet']
+options(
+  format='JSON',
+  uris=['gs://retailer-datalake-projas/landing/supplier-db/suppliers/*.json']
 );
 
--------------------------------------------------------------------------------------------------------------
+create external table if not exists `local-axis-472619-t2.bronze_dataset.product_suppliers`
+(
+  supplier_id int64,
+  product_id int64,
+  supply_price float64,
+  last_updated string
+)
+options(
+  format='JSON',
+  uris=['gs://retailer-datalake-projas/landing/supplier-db/product_suppliers/*.json']
+);
+
+create or replace external table `local-axis-472619-t2.bronze_dataset.customer_reviews`(
+  id string,
+  customer_id int64,
+  product_id int64,
+  rating int64,
+  review_text string,
+  review_date string
+)
+options
+(
+  format='PARQUET',
+  uris=['gs://retailer-datalake-projas/landing/customer_reviews/customer_reviews_*.parquet']
+)
+
+
+
+
