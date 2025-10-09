@@ -27,9 +27,9 @@ df_pandas = pd.DataFrame(data)
 # Step 3: Get Current Date for File Naming
 today = datetime.datetime.today().strftime('%Y%m%d')  # Format: YYYYMMDD
 
-# Step 4: Define File Paths with Date
+# Step 4: Define File Paths with Data
 local_parquet_file = f"/tmp/customer_reviews_{today}.parquet"
-GCS_BUCKET = "retailer-datalake-project-27032025"
+GCS_BUCKET = "retailer-datalake-projas"
 GCS_PATH = f"landing/customer_reviews/customer_reviews_{today}.parquet"
 
 # Step 5: Save Pandas DataFrame as Parquet Locally

@@ -8,23 +8,24 @@ import json
 spark = SparkSession.builder.appName("supplierMySQLToLanding").getOrCreate()
 
 # Google Cloud Storage (GCS) Configuration variables
-GCS_BUCKET = "retailer-datalake-project-27032025"
-LANDING_PATH = f"gs://{GCS_BUCKET}/landing/supplier-db/"
-ARCHIVE_PATH = f"gs://{GCS_BUCKET}/landing/supplier-db/archive/"
-CONFIG_FILE_PATH = f"gs://{GCS_BUCKET}/configs/supplier_config.csv"
+GCS_BUCKET = "retailer-datalake-projas"
+LANDING_PATH= f"gs://{GCS_BUCKET}/landing/supplier-db/"
+ARCHIVE_PART= f"gs://{GCS_BUCKET}/landing/supplier-db/archive/"
+CONFIG_FILE_PATH= f"gs://{GCS_BUCKET}/configs/supplier_config.csv"
 
 # BigQuery Configuration
-BQ_PROJECT = "avd-databricks-demo"
-BQ_AUDIT_TABLE = f"{BQ_PROJECT}.temp_dataset.audit_log"
+BQ_PROJECT = "local-axis-472619-t2"
+BQ_AUDIT_TABLE=f"{BQ_PROJECT}.temp_dataset.audit_log"
 BQ_LOG_TABLE = f"{BQ_PROJECT}.temp_dataset.pipeline_logs"
-BQ_TEMP_PATH = f"{GCS_BUCKET}/temp/"  
+BQ_TEMP_PATH=f"{GCS_BUCKET}/temp/"
 
 # MySQL Configuration
-MYSQL_CONFIG = {
-    "url": "jdbc:mysql://34.57.241.120:3306/supplierDB?useSSL=false&allowPublicKeyRetrieval=true",
-    "driver": "com.mysql.cj.jdbc.Driver",
-    "user": "myuser",
-    "password": "mypass"
+MYSQL_CONFIG= {
+    "url":"jdbc:mysql://34.28.156.47:3306/supplierDB?userSSL=false&allowPublicKeyRetrieval=true",
+    "driver":"com.mysql.cj.jdbc.Driver",
+    "user" : "myuser",
+    "password": "Gcp@12345"
+    
 }
 
 # Initialize GCS & BigQuery Clients
